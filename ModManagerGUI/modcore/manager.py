@@ -145,8 +145,8 @@ class ModManager:
         if not os.path.exists(filename):
             return self._log("Mod file not found.", ErrorCode.ModNotFound, ActionCode.Install)
         try:
-            # check first if the mod is already installed in a newer version
-            installed_mods = self._get_installed_mods(self._newest_version_folder())
+            # check first if the mod is already installed in the destination folder
+            installed_mods = self._get_installed_mods(mods_dir)
             pending_mod = self._get_mod_meta(filename)
             canInstall = True
             for mod in installed_mods:

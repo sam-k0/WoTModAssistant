@@ -1,0 +1,2 @@
+-r ModManagerGUI/requirements-local.txt
+pytest
