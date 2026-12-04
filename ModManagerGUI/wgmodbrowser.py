@@ -400,12 +400,16 @@ class DownloadDialog(QtWidgets.QDialog):
         if metafile != None:
             tree = ET.parse(metafile)
             root = tree.getroot()
-            modid = ET.SubElement(root, "wgid")
-            modid.text = str(self.modid)
+            existing = root.find("wgid")
+            if existing is not None:
+                existing.text = str(self.modid)
+            else:
+                modid = ET.SubElement(root, "wgid")
+                modid.text = str(self.modid)
             tree.write(metafile)
             print("Added mod ID to meta.xml file for mod:", self.mod_name)
         else:
-            FileNotFoundError("Failed to add mod ID to meta.xml file for mod:", self.mod_name)
+            raise FileNotFoundError(f"Failed to add mod ID to meta.xml file for mod: {self.mod_name}")
         
                 # repack the mod back to a .wotmod file
         with zipfile.ZipFile(localpath, 'w') as zip_ref:
@@ -440,10 +444,16 @@ class DownloadDialog(QtWidgets.QDialog):
                     if metafile is not None:
                         tree = ET.parse(metafile)
                         root_el = tree.getroot()
-                        modid = ET.SubElement(root_el, "wgid")
-                        modid.text = str(self.modid)
+                        existing = root_el.find("wgid")
+                        if existing is not None:
+                            existing.text = str(self.modid)
+                        else:
+                            modid = ET.SubElement(root_el, "wgid")
+                            modid.text = str(self.modid)
                         tree.write(metafile)
                         print("Added mod ID to meta.xml file for:", file)
+                    else:
+                        raise FileNotFoundError(f"Failed to add mod ID to meta.xml file for: {file}")
                     
                     # repack the mod back to a .wotmod file
                     with zipfile.ZipFile(wotmod_path, 'w') as zip_ref:

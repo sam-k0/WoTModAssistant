@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 
@@ -6,11 +7,24 @@ GUI_DIR = Path(__file__).resolve().parent.parent / "ModManagerGUI"
 if str(GUI_DIR) not in sys.path:
     sys.path.insert(0, str(GUI_DIR))
 
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
 import zipfile
 
 import pytest
 
 from modcore.config import Config, ConfigIO
+
+
+@pytest.fixture
+def qapp():
+    """A single shared offscreen QApplication for GUI-widget tests."""
+    from PySide6 import QtWidgets
+
+    app = QtWidgets.QApplication.instance()
+    if app is None:
+        app = QtWidgets.QApplication([])
+    yield app
 
 
 @pytest.fixture
