@@ -1,6 +1,6 @@
 altgraph==0.17.4
-certifi==2025.7.14
+certifi==2026.11.20
 charset-normalizer==3.4.2
-idna==3.10
+idna==3.21
 packaging==25.0
-requests
+requests==2.34.2
