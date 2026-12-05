@@ -116,9 +116,9 @@ jobs:
           path: release-assets
 
       - name: Create Release and Upload Assets
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v2.3.1
         with:
           name: WoTModAssistant ${{ github.ref_name }}
-          files: release-assets/
+          files: release-assets/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
