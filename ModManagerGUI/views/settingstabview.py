@@ -4,12 +4,11 @@ import webbrowser
 import sys
 import json
 
-import modcore.manager
-import modcore.config
+from modcore import ConfigIO, Config, ModManager, VERSION
 from stylesheets import MATERIAL_DARK, MATERIAL_LIGHT
 
 class SettingsTabView(QtWidgets.QWidget):
-    def __init__(self, modmanager_ref:modcore.manager.ModManager, app:QtWidgets.QApplication, parent=None):
+    def __init__(self, modmanager_ref:ModManager, app:QtWidgets.QApplication, parent=None):
         super(SettingsTabView, self).__init__(parent)
         self.manager_ref = modmanager_ref # save ref to invoker
         self.app = app # save ref to app
@@ -125,11 +124,11 @@ class SettingsTabView(QtWidgets.QWidget):
         self.lbl_moddir.setText(f"Managing mods from: <b>{self.manager_ref._newest_version_folder()}</b>")
         #TODO: update aobut label
         #msg, err, act = self.manager_ref.parse_response(self.manager_ref.get_about())
-        msg = modcore.manager.VERSION
+        msg = VERSION
         self.lbl_about.setText("Version: <b>"+msg+"</b>")
 
     def load_saved_theme(self):
-        config = modcore.config.ConfigIO.read_config()
+        config = ConfigIO.read_config()
         if config is not None and getattr(config, "Theme", None) in ("Light", "Dark"):
             index = 0 if config.Theme == "Light" else 1
             self.btn_change_theme.setCurrentIndex(index)
@@ -145,11 +144,11 @@ class SettingsTabView(QtWidgets.QWidget):
     @QtCore.Slot()
     def on_theme_change(self):
         self.apply_theme()
-        config = modcore.config.ConfigIO.read_config()
+        config = ConfigIO.read_config()
         if config is None:
-            config = modcore.config.Config()
+            config = Config()
         config.Theme = self.btn_change_theme.currentText()
-        modcore.config.ConfigIO.write_config(config)
+        ConfigIO.write_config(config)
 
     @QtCore.Slot()
     def on_btn_github_clicked(self):
@@ -166,12 +165,12 @@ class SettingsTabView(QtWidgets.QWidget):
     @QtCore.Slot()
     def on_btn_show_config_dir(self):
         """ Opens the config dir """
-        path = "file://"+modcore.config.ConfigIO.get_config_dir()
+        path = "file://"+ConfigIO.get_config_dir()
         webbrowser.open(path, 0, True)
         pass
 
     @QtCore.Slot()
     def on_btn_show_extract_dir(self):
         """ Opens the directory used to extract mods """
-        path = "file://"+modcore.config.ConfigIO.get_extract_folder()
+        path = "file://"+ConfigIO.get_extract_folder()
         webbrowser.open(path,0, True)

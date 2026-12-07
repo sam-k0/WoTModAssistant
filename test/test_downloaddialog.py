@@ -4,8 +4,7 @@ import zipfile
 
 import pytest
 
-import wgmodbrowser
-from wgmodbrowser import DownloadDialog
+from views.downloaddialog import DownloadDialog
 
 
 def _make_wotmod(path, meta_xml: str):

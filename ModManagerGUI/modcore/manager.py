@@ -7,8 +7,7 @@ from enum import Enum
 from pathlib import Path
 from .config import ConfigIO, Config
 from .mod import ModInfo
-from typing import List, Tuple
-from PySide6 import QtCore, QtWidgets, QtGui
+from typing import Callable, List
 
 VERSION = "2026.10.04"
 
@@ -137,7 +136,13 @@ class ModManager:
         mod.IsEnabled = enabled
         return mod
 
-    def install_mod(self, filename: str, target_folder:str="") -> Output:
+    def install_mod(self, filename: str, target_folder:str="", confirm_upgrade:Callable[[str, str, str], bool] | None = None) -> Output:
+        """Install a .wotmod file into the newest (or given) version folder.
+
+        confirm_upgrade is called as (package_id, installed_version, new_version)
+        and must return True to replace the already-installed version with the
+        same or lower version. If None, such upgrades are accepted automatically.
+        """
         mods_dir = self._newest_version_folder()
         if target_folder != "": # override default mods dir
             mods_dir = target_folder
@@ -156,17 +161,10 @@ class ModManager:
                     return self._log(f"Mod {pending_mod.PackageID} is already installed with a newer version.", ErrorCode.Success, ActionCode.Install)
                 # there is a mod with same package id and lower ver
                 if mod.PackageID == pending_mod.PackageID and mod.Version <= pending_mod.Version:
-                    # ask user if they want to uninstall the old version
-                    msg = QtWidgets.QMessageBox()
-                    msg.setIcon(QtWidgets.QMessageBox.Question) #type: ignore
-                    msg.setText(f"Mod {pending_mod.PackageID} is already installed with version {mod.Version}\nYou are about to install {pending_mod.Version}\nDo you want to uninstall the old version?")
-                    msg.setWindowTitle("Version upgrade: "+mod.PackageID)
-                    msg.setStandardButtons(QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No) #type: ignore
-                    msg.setDefaultButton(QtWidgets.QMessageBox.Yes) #type: ignore
-                    ret = msg.exec()
-
-                    if ret == QtWidgets.QMessageBox.Yes:  #type:ignore
-                        msg, err, act = self.output_split(self.uninstall_mod(mod.PackageID)) 
+                    # ask the caller (GUI) if the old version should be replaced
+                    accept_upgrade = True if confirm_upgrade is None else confirm_upgrade(mod.PackageID, mod.Version, pending_mod.Version)
+                    if accept_upgrade:
+                        self.uninstall_mod(mod.PackageID)
 
             if canInstall:
                 shutil.copy2(filename, mods_dir)

@@ -1,4 +1,3 @@
-import requests
 import json
 
 
@@ -191,11 +190,4 @@ class WGModsSearchResults:
     def get_search_mods(self) -> list[WGModsMod]:
         if self.result_type != "search_results":
             raise ValueError("This method is only available for 'search_results' results.")
-        return self.search_mods_list
-            
-
-
-if __name__ =="__main__":
-    req = WGModsRequest().get_search_results("Replay", "en", 10, 196)
-
-    print(req.get_search_mods()[0].mod_name_eng)# type: ignore 
+        return self.search_mods_list 
