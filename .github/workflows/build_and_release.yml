@@ -58,7 +58,7 @@ jobs:
     - name: Build self-contained exe with PyInstaller
       run: |
         cd ModManagerGUI
-        pyinstaller --clean --noconfirm --windowed --onefile --name WoTModAssistant main.py
+        pyinstaller --clean --noconfirm --windowed --onefile --name WoTModAssistant src/main.py
 
     - name: Zip exe
       run: |

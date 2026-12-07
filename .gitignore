@@ -408,3 +408,4 @@ ModManagerGUI/Core/
 /repo
 /ModManagerGUI/wheels
 ModManagerGUI/modcore/config.json
+*/modcore/config.json

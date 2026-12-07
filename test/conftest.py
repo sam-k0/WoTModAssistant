@@ -2,10 +2,10 @@ import os
 import sys
 from pathlib import Path
 
-# Make the ModManagerGUI package (modcore, etc.) importable in tests.
-GUI_DIR = Path(__file__).resolve().parent.parent / "ModManagerGUI"
-if str(GUI_DIR) not in sys.path:
-    sys.path.insert(0, str(GUI_DIR))
+# Make the ModManagerGUI source packages (modcore, etc.) importable in tests.
+SRC_DIR = Path(__file__).resolve().parent.parent / "ModManagerGUI" / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 

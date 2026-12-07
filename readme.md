@@ -93,7 +93,7 @@ The GUI is a pure Python + PySide6 application, so you can run it directly witho
 3. Run the app from the `ModManagerGUI` directory:
    ```bash
    cd ModManagerGUI
-   python3 main.py
+   python3 src/main.py
    ```
    Or use the wrapper script: `./run.sh`
 
@@ -117,7 +117,7 @@ The flatpak build file always takes the flatpak branch as a source, so if you wa
 3. Build with PyInstaller from the `ModManagerGUI` directory:
    ```bash
    cd ModManagerGUI
-   pyinstaller --name ModManagerGUI --windowed main.py
+   pyinstaller --name ModManagerGUI --windowed src/main.py
    ```
 4. The built app is in `ModManagerGUI/dist/ModManagerGUI/`. Zip that directory for distribution.
 
@@ -129,7 +129,7 @@ The flatpak build file always takes the flatpak branch as a source, so if you wa
 The app bundles everything it needs; there is no separate core executable to install.
 You only need to point it at your World of Tanks installation.
 
-1. Run the app (`python3 main.py` from `ModManagerGUI`, or run a built release).
+1. Run the app (`python3 src/main.py` from `ModManagerGUI`, or run a built release).
 2. On first run, select your World of Tanks install directory — the folder containing `WorldOfTanks.exe`.
    - On Windows you can find it via `WargamingGameCenter` → `World Of Tanks` → `Modify Installation` → `open game directory`.
 3. The app will now list your installed mods. Your settings (including theme) are saved to `~/.config/wotmodassistant/config.json`.
